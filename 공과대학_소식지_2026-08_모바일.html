@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>공과대학 소식지 - AUGUST 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f0f2f5;
+    --panel: #ffffff;
+    --navy: #1e3c72;
+    --navy-soft: #a0b8e0;
+    --ink: #222222;
+    --ink-soft: #555555;
+    --accent: #a6155f;
+    --accent-tint: #fbe9f1;
+    --line: #e0e0e0;
+    --gray-panel: #f8f9fa;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  #newsletter {
+    max-width: 480px;
+    margin: 0 auto;
+    padding-bottom: 44px;
+  }
+
+  .title {
+    padding: 34px 20px 22px;
+    background: var(--navy);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--navy-soft);
+    margin: 0 0 14px;
+  }
+  .title h1 {
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 14px;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .sub_title {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .sub_title span {
+    font-size: 12px;
+    color: var(--navy-soft);
+    line-height: 1.6;
+  }
+
+  .info__wrap { padding: 0 16px; }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 36px 4px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--navy);
+  }
+  h3::before {
+    content: "";
+    width: 4px;
+    height: 17px;
+    background: var(--accent);
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  /* News feed */
+  .news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .news-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    background: var(--panel);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(30,60,114,0.04), 0 6px 16px rgba(30,60,114,0.05);
+  }
+  .news-img {
+    margin: 0;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #eee;
+  }
+  .news-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .news-no {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(166,21,95,0.92);
+    padding: 3px 9px;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+  .news-body {
+    padding: 15px 16px 17px;
+  }
+  .news-tag {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+  .news-body h2 {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.48;
+    margin: 0 0 8px;
+    color: var(--navy);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .news-text {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin: 0 0 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .news-link {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    padding: 7px 14px;
+    border-radius: 100px;
+  }
+
+  /* Event card */
+  .event-card {
+    background: var(--panel);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(30,60,114,0.04), 0 6px 16px rgba(30,60,114,0.05);
+  }
+  .event-date {
+    background: var(--navy);
+    padding: 16px;
+    text-align: center;
+  }
+  .event-no {
+    display: block;
+    font-size: 10.5px;
+    color: var(--navy-soft);
+    margin-bottom: 4px;
+  }
+  .event-when {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .event-info {
+    padding: 16px 18px 18px;
+  }
+  .event-detail {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 0 6px;
+    line-height: 1.5;
+  }
+  .event-detail strong {
+    color: var(--ink);
+    font-weight: 700;
+    margin-right: 2px;
+  }
+  .event-highlight {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 10px 0 0;
+    line-height: 1.6;
+  }
+
+  /* Appointments */
+  .appt-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .appt-item {
+    background: var(--gray-panel);
+    border-left: 3px solid var(--accent);
+    padding: 13px 13px 13px 14px;
+    border-radius: 0 8px 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .appt-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .appt-role {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+
+  /* Condolences */
+  .cond-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cond-item {
+    background: var(--gray-panel);
+    border-left: 3px solid #888888;
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+  }
+  .cond-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .cond-detail {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 36px;
+    background: var(--navy);
+    padding: 26px 20px;
+    border-radius: 20px 20px 0 0;
+  }
+  .footer-links {
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+  .footer-links a {
+    color: var(--navy-soft);
+    text-decoration: none;
+    font-size: 12.5px;
+    margin: 0 9px;
+  }
+  .footer-links span {
+    color: var(--navy-soft);
+    font-size: 12px;
+  }
+  footer p {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--navy-soft);
+    line-height: 1.8;
+    margin: 0;
+  }
+  footer p a {
+    color: var(--navy-soft);
+  }
+</style>
+</head>
+<body>
+  <div id="newsletter">
+    <div class="title">
+      <span class="eyebrow">AUGUST 2026</span>
+      <h1>공과대학 소식지</h1>
+      <p class="sub_title"><span>미래를 이끄는 대학, Global TOP 100 전북대학교</span><span>Transforming the World for Tomorrow</span></p>
+    </div>
+
+    <div class="info__wrap">
+      <h3>공대소식</h3>
+      <div class="news-list">
+        
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1067?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://eng.jbnu.ac.kr/api/data/img/39/9404b733-74ec-4889-8afb-f892b8ee97e2.jpg" alt="전북대 홍봉근 교수" loading="lazy" />
+            <span class="news-no">01</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.08.03 · 특허</span>
+            <h2>전북대 홍봉근 교수, 핵융합로 최적 설계기술 특허 등록</h2>
+            <p class="news-text">전북대학교 홍봉근 교수(공대 양자시스템공학)가 핵융합로의 최적 설계 방법에 관한 특허를 최근 등록했다. 이번 특허는 전력 생산과 열에너지 이용, 핵변환 중성자원 확보 등 다양한 활용 목적에 맞춰 핵융합로의 성능을 구현하면서 장치 규모와 핵심 구성품의 구조를 동시에 도출할 수 있는 설계기술이다. 핵융합로의 경제성과 설계 효율을 높이는 동시에, 설계 초기 단계에서 기술적·경제적 타당성을 신속히 검토할 수 있어 개발 기간과 비용을 줄이고 상용화를 앞당길 핵심 기술로 기대된다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1070?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://eng.jbnu.ac.kr/api/data/img/39/78ddeaeb-8a5e-4361-8505-fc1298054fa7.png" alt="장세림 연구교수팀" loading="lazy" />
+            <span class="news-no">02</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.08.05 · 연구성과</span>
+            <h2>장세림 연구교수팀, 림프부종 치료용 인공 림프도관 개발</h2>
+            <p class="news-text">전북대학교 공과대학 기계설계공학부 장세림 연구교수팀(생체재료&amp;메카노바이오로지랩)이 림프부종 치료를 위한 혁신 의료기술을 개발해 의공학계의 주목을 받고 있다. 장 교수팀은 서울아산병원 의공학연구센터 천화영 박사팀과 공동으로 히알루론산(HA) 나노섬유 기반 인공 림프도관을 개발하고, 실험동물을 통해 림프관 재생과 림프액 배출 기능을 획기적으로 향상시킬 수 있음을 입증했다고 4일 밝혔다. 이번 연구 성과는 생체재료 분야의 세계적 권위 학술지인 『Biomaterials』(Elsevier, 영향력지수 13.6)에 게재됐다. 이 학술지는 JCR 기준 관련 분야 세계 상위 5% 이내에 속한다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1069?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://eng.jbnu.ac.kr/api/data/img/39/e691d9c3-30ee-47b7-a166-8ae0051c3252.jpg" alt="전북대 이중관·이수정 동문" loading="lazy" />
+            <span class="news-no">03</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.08.06 · 발전기금</span>
+            <h2>전북대 이중관·이수정 동문, 후배 위해 발전기금 기부</h2>
+            <p class="news-text">우리 대학교에 화학공학부 이중관·이수정 동문이 화학공학부 후배들을 위해 1천만 원의 발전기금을 기부했다. 우리 대학교 발전지원재단은 8월 5일 대학본부 총장실에서 양오봉 총장을 비롯한 대학 주요 관계자들이 참석한 가운데, 기부에 대한 감사의 뜻을 담아 화학공학부 이중관·이수정 동문에게 감사패를 전달했다. 화학공학부 06학번 이중관 동문과 05학번 이수정 동문은 사회생활을 시작하고 가정을 꾸려 살면서, “여태 우리 가족이 무탈하게 지내온 것에 감사하다”며 “아이가 셋이다 보니 우리 아이들이 살기 좋은 지역이 되길 바라는 마음으로, 지역인재를 육성하여 배출하는 전북대학교에 기부하게 된 것”이라고 기부의 뜻을 밝혔다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1071?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://eng.jbnu.ac.kr/api/data/img/39/0abc2ae2-f98f-45c1-8dc5-7e8390916d1c.jpg" alt="전북대 방산AI부트캠프" loading="lazy" />
+            <span class="news-no">04</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.08.12 · 발전기금</span>
+            <h2>전북대 방산AI부트캠프 소속 학생들 우수성 입증</h2>
+            <p class="news-text">우리대학교 방산AI부트캠프사업단(단장 강은호)이 전국 규모의 자율주행 경진대회에서 최고상인 대상(교육부장관상)과 동상을 동시에 차지하며 대한민국 AI 및 자율주행 분야 최고 수준의 기술력과 실무 역량을 입증했다. 우리 대학은 교육부, 한국산업기술진흥원(KIAT), 한국전자정보통신산업진흥회(KEA)가 공동 주최해 지난 10일 경기도 수원특례시 성균관대학교 자연과학캠퍼스에서 열린 ‘2026 첨단산업 인재양성 부트캠프 미래차·인공지능(AI) 자율주행 경진대회’에 2개 팀이 참가해 대상과 동상을 모두 석권하는 쾌거를 거뒀다. 특히 이번 대회에 출전한 전북대 2개 팀은 내부 선발 과정에서 치열한 경쟁을 뚫고 최종 대표팀으로 선발돼 전국 무대에 나섰다는 점에서 이번 성과의 의미를 더했다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1074?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://eng.jbnu.ac.kr/api/data/img/39/3c5e7a02-eb01-4839-ade3-79d4a28e752a.jpg" alt="전북대, 공학교육인증" loading="lazy" />
+            <span class="news-no">05</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.08.13 · 수상</span>
+            <h2>전북대, 공학교육인증 4개 프로그램 &#x27;최우수 NGR&#x27; 획득</h2>
+            <p class="news-text">전북대학교가 2026년 한국공학교육인증원(공인원) 주관 공학교육인증 평가에서 산업공학, 환경공학, 화학공학, IT응용시스템공학 등 4개 프로그램 모두 인증을 받았다. 특히 모든 프로그램에서 최고 등급인 NGR(Next General Review)을 받아 기쁨을 더했다. 공학교육인증 평가는 각 프로그램이 국제 수준의 공학교육 체계를 갖추고 이를 지속적으로 운영하고 있는지를 종합적으로 검증하는 제도다. 이번 인증은 2033년까지 유지된다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1072?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://eng.jbnu.ac.kr/api/data/img/39/67fea204-4814-4684-9f35-68717721dd12.jpg" alt="박광욱 교수팀" loading="lazy" />
+            <span class="news-no">06</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.08.21 · 연구 성과</span>
+            <h2>박광욱 교수팀, ZnSnN2 정밀 조성 제어로 자가 구동 광센서 구현</h2>
+            <p class="news-text">우리 대학교 박광욱 신소재공학부 전자재료공학전공 교수 연구팀이 광주과학기술원(GIST) 이한얼 신소재공학과 교수(차세대에너지연구소 RISE 겸무) 연구팀과 공동으로 아연주석질화물(ZnSnN2)의 조성과 전기적 특성을 정밀하게 제어해 자가 구동 광센서를 구현했다. 전북대 김정현·황주찬 박사과정생이 공동 제1저자로 연구를 수행했다. 빛을 감지해 전기 신호로 바꾸는 광센서는 사물인터넷(IoT), 웨어러블 기기, 드론 등 다양한 분야에서 활용된다. 특히 빛 자체를 에너지원으로 활용하는 자가 구동 광센서는 외부 전력 소비를 줄일 수 있어 차세대 저전력 전자기기의 핵심 기술로 주목받고 있다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+      </div>
+
+      <h3>주요행사 · 공학교육인증</h3>
+      
+      <div class="event-card">
+        <div class="event-date">
+          <span class="event-no">No. 01</span>
+          <span class="event-when">8/11(화) ~8/13(목)</span>
+        </div>
+        <div class="event-info">
+          <p class="event-detail"><strong>장소:</strong> 제주대학교</p><p class="event-detail"><strong>주최/주관:</strong> 전북대·제주대 공학교육혁신센터</p><p class="event-detail"><strong>참가대상:</strong> 전북대 창의융합형공학인재양성지원사업 참여대학 학생 총 40명</p>
+          <p class="event-highlight">2026 AI 기반 제주 런케이션 관광빅데이터 해커톤<br><br>- 전북대 3팀 참가(총 10팀)</p>
+        </div>
+      </div>
+
+      <h3>겸무발령 및 위원임명</h3>
+      <div class="appt-list">
+        
+          <div class="appt-item">
+            <span class="appt-name">부교수 이승협</span>
+            <span class="appt-role">산학협력센터 운영위원회 위원</span>
+          </div>
+
+          <div class="appt-item">
+            <span class="appt-name">조교수 박철헌</span>
+            <span class="appt-role">반도체특성화대학사업단 공동운영위원회 위원</span>
+          </div>
+
+          <div class="appt-item">
+            <span class="appt-name">조교수 박철헌</span>
+            <span class="appt-role">반도체특성화대학사업단 장비위원회 위원</span>
+          </div>
+
+          <div class="appt-item">
+            <span class="appt-name">부교수 전형민</span>
+            <span class="appt-role">AI코디네이터</span>
+          </div>
+
+          <div class="appt-item">
+            <span class="appt-name">교수 서형기</span>
+            <span class="appt-role">미래에너지융합핵심센터장</span>
+          </div>
+
+          <div class="appt-item">
+            <span class="appt-name">교수 백기태</span>
+            <span class="appt-role">기후테크연구소장</span>
+          </div>
+
+          <div class="appt-item">
+            <span class="appt-name">부교수 강창우</span>
+            <span class="appt-role">미래특수모빌리티연구센터장</span>
+          </div>
+      </div>
+
+      <h3>경조사 알림</h3>
+      <div class="cond-list">
+        
+          <div class="cond-item">
+            <p class="cond-title">유기소재섬유공학과 남창우 교수 본인 결혼</p>
+            <p class="cond-detail">일시 : 2026년 08월 08일(토)<br><br>장소 : 서울대학교 연구공원 웨딩홀 본관 1층</p>
+          </div>
+
+          <div class="cond-item">
+            <p class="cond-title">융합기술공학부 김태형 교수 본인상</p>
+            <p class="cond-detail">발인 : 2026년 08월 08일(토)<br><br>빈소 : 전주삼성장례문화원 특101호 1층</p>
+          </div>
+
+          <div class="cond-item">
+            <p class="cond-title">화학공학부 박슬기 교수 본인 결혼</p>
+            <p class="cond-detail">일시 : 2026년 08월 22일(토)<br><br>장소 : 전주 더 메이 호텔 2층 그랜드볼룸홀</p>
+          </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-links">
+        <a href="https://eng.jbnu.ac.kr">홈페이지</a><span>|</span>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news">공대뉴스</a><span>|</span>
+        <a href="https://eng.jbnu.ac.kr/eng/40/info">소식지</a>
+      </div>
+      <p>전북대학교 공과대학 | <a href="https://www.eng.jbnu.ac.kr">www.eng.jbnu.ac.kr</a><br>전북 전주시 덕진구 백제대로 567</p>
+    </footer>
+  </div>
+</body>
+</html>
